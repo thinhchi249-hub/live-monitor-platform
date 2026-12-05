@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>同刻 · 直播录制台</title><link rel="stylesheet" href="/studio.css"><script src="/studio.js" defer></script></head><body>
+<header><div class="header-inner"><div class="brand"><i class="logo"><b></b><b></b><b></b></i>同刻<span>直播录制</span></div>
+<nav aria-label="工作区"><button id="homeTab" class="nav active">录制台</button><button id="historyTab" class="nav">录制记录</button></nav>
+<button class="ghost folder" id="folder">▱　录制文件夹</button></div></header>
+<main>
+<section id="home">
+<div class="page-title"><h1>直播录制台</h1><span class="local"><i></i>本机存储</span></div>
+<div class="card connection"><div class="section-head"><h2>直播来源</h2><span class="pill">抖音</span><span class="pill">快手</span><button id="demo" class="text-link end">打开试录间 ↗</button></div>
+<form id="connectForm"><input aria-label="直播间链接或分享文案" id="url" type="text" placeholder="粘贴直播间链接，或包含链接的分享文案" autocomplete="off"><button id="connect" class="primary">连接直播间 <span>↗</span></button></form>
+<div id="roomDetails" hidden><span id="roomName"></span><button class="text-link" id="focus">查看直播窗口 ↗</button></div></div>
+<div class="grid">
+<div class="col"><section class="console"><div class="console-head"><span id="clockLabel">录像时间</span><span id="recStatus" class="rec-state"><i></i>待机</span></div>
+<div class="display"><output id="clock">00:00:00</output><video id="preview" muted autoplay playsinline hidden></video></div>
+<div class="ruler"></div><div class="console-footer"><span id="format">时 : 分 : 秒</span><span id="audioState">音频待接入</span></div></section>
+<div class="action-row"><button id="record" class="record" disabled><i></i><span>开始录制</span></button></div>
+<p id="guide" class="hint" role="status">连接直播间后，确认直播正在播放，再开始录制。</p>
+<div id="feedback" role="alert" hidden></div>
+</div>
+<div class="col"><section class="card metrics"><div class="section-head"><h2>直播数据</h2><span class="meta end">每 5 秒存档</span></div>
+<div class="stats"><div><span>在线人数</span><strong id="online">—</strong></div><div><span>点赞数</span><strong id="likes">—</strong></div><div><span>累计观看</span><strong id="views">—</strong></div></div></section>
+<section class="card comments"><div class="section-head"><h2>实时弹幕</h2><span class="meta end" id="chatCount">0 条已录</span></div>
+<div id="feed" aria-label="最新弹幕"></div><div id="empty"><i class="chat-icon"></i><span>等待直播间弹幕</span></div></section>
+<details id="tools"><summary>手动标记数据位置</summary><p>若页面已显示内容但未识别，选一项，再到直播窗口点选对应数字或一条完整弹幕。</p><div id="picks"><button data-key="online">在线人数</button><button data-key="likes">点赞数</button><button data-key="views">累计观看</button><button data-key="chat">弹幕行</button></div></details>
+</div></div></section>
+<section id="history" hidden><div class="page-title"><h1>录制记录</h1><span id="total" class="meta"></span></div><div class="card" id="list"></div></section>
+</main></body></html>

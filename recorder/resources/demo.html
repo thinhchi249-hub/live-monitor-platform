@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>同刻试录间</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#181f19;color:#f0f4e5;font:16px -apple-system,sans-serif;padding:5vw}h1{font-size:32px;margin:0 0 10px}.layout{display:grid;grid-template-columns:2fr 1fr;gap:24px}video{width:100%;background:#111;border-radius:12px}aside{background:#293329;border-radius:12px;padding:20px}p{color:#b7c3b0}h2{font-size:17px}.stats{display:flex;gap:30px;margin-top:16px}.stats b{color:#ffda62}#rows{overflow:hidden;height:240px}#rows div{padding:7px 0;font-size:14px}#rows b{color:#f2d462}button{background:#ffd24d;border:0;border-radius:6px;color:#25271e;padding:9px 15px;font-weight:600}</style>
+<h1>同刻试录间</h1><p>本地测试画面、提示音和模拟弹幕。确认播放后，切回录制台开始试录。</p>
+<div class="layout"><section><video src="/sample.mp4" autoplay muted loop playsinline controls></video><p><button id="sound">播放测试音</button></p><div class="stats"><span>在线 <b data-tongke="online">36</b></span><span>点赞 <b data-tongke="likes">120</b></span><span>累计观看 <b data-tongke="views">540</b></span></div></section><aside><h2>模拟弹幕</h2><div id="rows"></div></aside></div>
+<script>
+const v=document.querySelector('video'); sound.onclick=()=>{v.muted=!v.muted;v.play();sound.textContent=v.muted?'播放测试音':'静音'};
+let n=0;
+function add(){const texts=['声音和画面都收到了','这条弹幕会和录像时间对齐','数据采样正常','下一条弹幕来了'];const row=document.createElement('div');row.dataset.tongkeChat='';const u=document.createElement('b');u.dataset.tongkeUser='';u.textContent=['观众甲','观众乙','观众丙'][n%3];row.append(u,'：'+texts[n%4]);rows.append(row);if(rows.children.length>7)rows.firstChild.remove();n++;document.querySelector('[data-tongke=likes]').textContent=120+n*3;document.querySelector('[data-tongke=online]').textContent=36+n%8;document.querySelector('[data-tongke=views]').textContent=540+n;}
+add();setInterval(add,1500);
+</script></html>
